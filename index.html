@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Map Coordinate Picker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel intro">
+      <h1>Image Map Coordinate Picker</h1>
+      <p>Load an image, drag to select a rectangular area, then copy the generated coordinates for your HTML image map.</p>
+      <label class="upload">
+        <span>Load Image</span>
+        <input id="imageInput" type="file" accept="image/*">
+      </label>
+      <p id="imageMeta" class="meta">No image loaded.</p>
+    </section>
+
+    <section class="workspace">
+      <div id="canvasWrapper" class="canvas-wrapper empty">
+        <img id="targetImage" alt="Loaded preview">
+        <div id="selectionBox" class="selection-box" hidden></div>
+        <div id="crosshair" class="crosshair" hidden></div>
+        <div class="empty-state">
+          <p>Choose an image to start.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel output">
+      <h2>Selection Output</h2>
+      <div class="grid">
+        <label>
+          <span>x1</span>
+          <input id="x1" type="text" readonly>
+        </label>
+        <label>
+          <span>y1</span>
+          <input id="y1" type="text" readonly>
+        </label>
+        <label>
+          <span>x2</span>
+          <input id="x2" type="text" readonly>
+        </label>
+        <label>
+          <span>y2</span>
+          <input id="y2" type="text" readonly>
+        </label>
+      </div>
+
+      <label class="block">
+        <span>Coords Attribute</span>
+        <input id="coordsOutput" type="text" readonly placeholder="34,44,270,350">
+      </label>
+
+      <label class="block">
+        <span>HTML Snippet</span>
+        <textarea id="htmlOutput" rows="7" readonly placeholder='<area shape="rect" coords="34,44,270,350" alt="Selected Area" href="#">'></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="copyCoords" type="button">Copy Coords</button>
+        <button id="copyHtml" type="button">Copy HTML</button>
+        <button id="resetSelection" type="button">Reset Selection</button>
+      </div>
+      <p id="status" class="status">No selection yet.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

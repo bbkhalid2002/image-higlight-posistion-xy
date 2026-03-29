@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 1000px;
+}
+
+.upload input {
+  margin-left: 8px;
+}
+
+.canvas-wrapper {
+  position: relative;
+  min-height: 300px;
+  margin: 20px 0;
+  overflow: auto;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.canvas-wrapper.empty img,
+.canvas-wrapper.empty .selection-box,
+.canvas-wrapper.empty .crosshair {
+  display: none;
+}
+
+.canvas-wrapper:not(.empty) .empty-state {
+  display: none;
+}
+
+#targetImage {
+  max-width: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.selection-box {
+  position: absolute;
+  border: 1px solid red;
+  background: rgba(255, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.crosshair {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 120px);
+  gap: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 14px;
+}
+
+label span {
+  display: block;
+  margin-bottom: 4px;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 6px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 6px 10px;
+  cursor: pointer;
+}
